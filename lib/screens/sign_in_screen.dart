@@ -70,6 +70,12 @@ class _SignInScreenState extends State<SignInScreen> {
                     height: 12
                 ),
                 TextFormField(
+                  validator: ( value){
+                    if(value == null || value.isEmpty){
+                      return 'Enter your password';
+                    }
+                    return null;
+                  },
                   keyboardType: TextInputType.visiblePassword,
                   decoration: InputDecoration(
                     labelText: 'Password',
@@ -84,8 +90,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
                 FilledButton(
                     onPressed: () {
-                      _formKey.currentState?.validate();
-                    },
+                      final isValid = _formKey.currentState?.validate() ?? false;
+                      if(isValid){
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Form looks good') ));
+                      }
+                      },
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color(0xFF00695C),
                       foregroundColor: Colors.white,
