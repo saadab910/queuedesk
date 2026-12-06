@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'sign_in_screen.dart';
+import 'create_account_screen.dart';
+import 'home_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -49,10 +51,8 @@ class WelcomeScreen extends StatelessWidget {
               FilledButton(
                 onPressed: () {
                   Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const SignInScreen(),
-                      ),
+                    context,
+                    MaterialPageRoute(builder: (_) => const SignInScreen()),
                   );
                 },
                 child: Text('Sign in'),
@@ -67,7 +67,14 @@ class WelcomeScreen extends StatelessWidget {
               ),
               SizedBox(height: 20),
               OutlinedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const CreateAccountScreen(),
+                    ),
+                  );
+                },
                 child: Text('Create Account'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: Size(0, 48),
@@ -77,6 +84,19 @@ class WelcomeScreen extends StatelessWidget {
                   backgroundColor: Color(0xFFF5F7F7),
                   foregroundColor: Color(0xFF00695C),
                   side: BorderSide(color: Color(0xFF00695C)),
+                ),
+              ),
+              SizedBox(height: 8),
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const HomeScreen()),
+                  );
+                },
+                child: const Text('Continue as guest'),
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFF00695C),
                 ),
               ),
             ],
